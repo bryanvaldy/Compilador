@@ -1,0 +1,16 @@
+// Error de ejecución: la función termina sin retornar un valor
+int signo(int x) {
+    if (x > 0) {
+        return 1;
+    }
+    if (x < 0) {
+        return 0 - 1;
+    }
+    // si x es 0 no hay return
+}
+
+int main() {
+    imprimir("signo(5) =", signo(5));
+    imprimir("signo(0) =", signo(0));
+    return 0;
+}

@@ -1,0 +1,9 @@
+Guardar aquí las capturas de MARS 4.5 de:
+  - caso_valido.asm
+  - caso_recursion.asm
+  - caso_error_division.asm
+
+Pasos:
+  python main.py tests/caso_valido.txt
+  java -jar Mars4_5.jar nc tests/caso_valido.asm
+(o en la interfaz: File > Open, Assemble (F3), Go (F5) y capturar el panel "Run I/O")

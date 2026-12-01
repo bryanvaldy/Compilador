@@ -1,0 +1,24 @@
+// Caso válido: promedio de 3 notas usando funciones
+float promedio(float n1, float n2, float n3) {
+    return (n1 + n2 + n3) / 3;
+}
+
+string calificar(float nota) {
+    if (nota >= 6) {
+        return "Aprobado";
+    } else {
+        return "Reprobado";
+    }
+}
+
+void mostrar(string nombre, float n1, float n2, float n3) {
+    float p = promedio(n1, n2, n3);
+    imprimir(nombre, "- notas:", n1, n2, n3);
+    imprimir("Promedio:", p, "->", calificar(p));
+}
+
+int main() {
+    mostrar("Ana", 8.5, 7, 9.25);
+    mostrar("Luis", 5, 6.5, 4);
+    return 0;
+}

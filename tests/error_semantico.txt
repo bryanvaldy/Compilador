@@ -1,0 +1,32 @@
+// Las 6 verificaciones semánticas en una sola ejecución
+int doble(int n) {
+    return n * 2;
+}
+
+void saludar() {
+    imprimir("hola");
+}
+
+int main() {
+    int a = 1;
+    float a = 2.5;                   // 1. redeclaración en el mismo ámbito
+    b = 3;                           // 2. variable no declarada
+    {
+        int interno = 1;
+    }
+    interno = 2;                     // 2. uso fuera de su ámbito (= no declarada)
+    int entero = 3.5;                // 3. tipos incompatibles en asignación (float -> int)
+    string texto = "x" * "y";        // 4. operador no válido para los tipos
+    int k = (w + 1) * 2;             //    (un solo error, sin cascada)
+    int r = doble(1, 2);             // 5. llamada: cantidad de argumentos
+    int s = doble("hola");           // 5. llamada: tipo de argumento
+    int v = saludar();               // 5. llamada: función void usada como valor
+    if ("cadena") imprimir("x");     //    condición no numérica
+    return "texto";                  // 6. return con tipo incorrecto
+}
+
+void sin_valor() {
+    return 5;                        // 6. función void que retorna un valor
+}
+
+return 1;                            // 6. return fuera de una función

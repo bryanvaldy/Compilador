@@ -1,0 +1,32 @@
+// Caso avanzado: recursión doble, llamadas anidadas, floats, for sin partes
+int fib(int n) {
+    if (n < 2) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+int suma(int a, int b) { return a + b; }
+
+float mitad(float x) { return x / 2; }
+
+int x = 1;
+{
+    int x = 50;                 // sombrea a la global x en un bloque global
+    imprimir("x interna =", x);
+}
+imprimir("x global =", x);
+
+int main() {
+    imprimir("fib(10) =", fib(10));
+    imprimir("anidadas =", suma(suma(1, 2), suma(3, suma(4, 5))));
+    imprimir("mitad(7) =", mitad(7));
+    float f = 2.5;
+    if (f > 2) imprimir("2.5 > 2");
+    if (f != 2.5) imprimir("no deberia"); else imprimir("f == 2.5");
+    string vacia;
+    imprimir("vacia=[" + vacia + "]", -f);
+    int c = 0;
+    for (;;) {
+        c = c + 1;
+        if (c >= 3) return c;
+    }
+}

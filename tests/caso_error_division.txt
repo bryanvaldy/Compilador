@@ -1,0 +1,10 @@
+// Compila bien, pero falla al ejecutarse: división entre cero
+int dividir(int a, int b) {
+    return a / b;
+}
+
+int main() {
+    imprimir("10 / 2 =", dividir(10, 2));
+    imprimir("10 / 0 =", dividir(10, 0));
+    return 0;
+}

@@ -1,0 +1,126 @@
+
+======================================================================
+ CÓDIGO INTERMEDIO (TRES DIRECCIONES)
+======================================================================
+   0: call main, 0
+   1: halt
+   2: func promedio(n1, n2, n3):
+   3:     t1 = n1 + n2
+   4:     t2 = t1 + n3
+   5:     t3 = (float) 3
+   6:     t4 = t2 / t3
+   7:     return t4
+   8: end_func
+   9: func calificar(nota):
+  10:     t5 = (float) 6
+  11:     t6 = nota >= t5
+  12:     if_false t6 goto L1
+  13:     return "Aprobado"
+  14:     goto L2
+  15: L1:
+  16:     return "Reprobado"
+  17: L2:
+  18: end_func
+  19: func mostrar(nombre, n1, n2, n3):
+  20:     param n1
+  21:     param n2
+  22:     param n3
+  23:     t7 = call promedio, 3
+  24:     p = t7
+  25:     param nombre
+  26:     param "- notas:"
+  27:     param n1
+  28:     param n2
+  29:     param n3
+  30:     call imprimir, 5
+  31:     param p
+  32:     t8 = call calificar, 1
+  33:     param "Promedio:"
+  34:     param p
+  35:     param "->"
+  36:     param t8
+  37:     call imprimir, 4
+  38: end_func
+  39: func main():
+  40:     t9 = (float) 7
+  41:     param "Ana"
+  42:     param 8.5
+  43:     param t9
+  44:     param 9.25
+  45:     call mostrar, 4
+  46:     t10 = (float) 5
+  47:     t11 = (float) 4
+  48:     param "Luis"
+  49:     param t10
+  50:     param 6.5
+  51:     param t11
+  52:     call mostrar, 4
+  53:     return 0
+  54: end_func
+
+======================================================================
+ CUÁDRUPLOS
+======================================================================
+#  | op       | arg1        | arg2               | resultado
+---+----------+-------------+--------------------+----------
+0  | call     | main        | 0                  |
+1  | halt     |             |                    |
+2  | func     | promedio    | n1, n2, n3         |
+3  | +        | n1          | n2                 | t1
+4  | +        | t1          | n3                 | t2
+5  | itof     | 3           |                    | t3
+6  | /        | t2          | t3                 | t4
+7  | return   | t4          |                    |
+8  | end_func |             |                    |
+9  | func     | calificar   | nota               |
+10 | itof     | 6           |                    | t5
+11 | >=       | nota        | t5                 | t6
+12 | if_false | t6          |                    | L1
+13 | return   | "Aprobado"  |                    |
+14 | goto     |             |                    | L2
+15 | label    |             |                    | L1
+16 | return   | "Reprobado" |                    |
+17 | label    |             |                    | L2
+18 | end_func |             |                    |
+19 | func     | mostrar     | nombre, n1, n2, n3 |
+20 | param    | n1          |                    |
+21 | param    | n2          |                    |
+22 | param    | n3          |                    |
+23 | call     | promedio    | 3                  | t7
+24 | =        | t7          |                    | p
+25 | param    | nombre      |                    |
+26 | param    | "- notas:"  |                    |
+27 | param    | n1          |                    |
+28 | param    | n2          |                    |
+29 | param    | n3          |                    |
+30 | call     | imprimir    | 5                  |
+31 | param    | p           |                    |
+32 | call     | calificar   | 1                  | t8
+33 | param    | "Promedio:" |                    |
+34 | param    | p           |                    |
+35 | param    | "->"        |                    |
+36 | param    | t8          |                    |
+37 | call     | imprimir    | 4                  |
+38 | end_func |             |                    |
+39 | func     | main        |                    |
+40 | itof     | 7           |                    | t9
+41 | param    | "Ana"       |                    |
+42 | param    | 8.5         |                    |
+43 | param    | t9          |                    |
+44 | param    | 9.25        |                    |
+45 | call     | mostrar     | 4                  |
+46 | itof     | 5           |                    | t10
+47 | itof     | 4           |                    | t11
+48 | param    | "Luis"      |                    |
+49 | param    | t10         |                    |
+50 | param    | 6.5         |                    |
+51 | param    | t11         |                    |
+52 | call     | mostrar     | 4                  |
+53 | return   | 0           |                    |
+54 | end_func |             |                    |
+
+======================================================================
+ RESULTADO
+======================================================================
+  Compilación exitosa. Ensamblador MIPS generado en: tests/caso_valido.asm
+  Ejecutar con:  java -jar Mars4_5.jar nc tests/caso_valido.asm

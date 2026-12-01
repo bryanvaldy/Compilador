@@ -1,0 +1,56 @@
+// Caso válido: funciones, recursión, ámbitos, int/float/string, if, while, for
+int contador = 0;
+float pi = 3.14;
+string saludo = "Hola";
+
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+float area_circulo(float r) {
+    return pi * r * r;
+}
+
+int maximo(int a, int b) {
+    if (a > b) return a;
+    else return b;
+}
+
+void contar_hasta(int limite) {
+    int i = 1;
+    while (i <= limite) {
+        contador = contador + 1;
+        i = i + 1;
+    }
+}
+
+int main() {
+    imprimir(saludo + " mundo");
+    imprimir("factorial(5) =", factorial(5));
+    imprimir("area r=2:", area_circulo(2));
+    imprimir("maximo(7, 12) =", maximo(7, 12));
+
+    int suma = 0;
+    for (int k = 1; k <= 10; k = k + 1) {
+        suma = suma + k;
+    }
+    imprimir("suma 1..10 =", suma);
+
+    // sombreado: este 'contador' oculta al global dentro del bloque
+    {
+        int contador = 100;
+        imprimir("contador local =", contador);
+    }
+    contar_hasta(3);
+    imprimir("contador global =", contador);
+
+    float promedio = suma / 4;      // division entera, luego int -> float
+    imprimir("promedio =", promedio);
+    imprimir("negativo:", -suma, "no cero:", !0);
+
+    if (saludo == "Hola") imprimir("las cadenas son iguales");
+    return 0;
+}
